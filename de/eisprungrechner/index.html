@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eisprungrechner – fruchtbare Tage schätzen</title>
+<meta name="description" content="Gib deine letzte Periode und die Zykluslänge ein und schätze Eisprung und fruchtbare Tage im Kalender. Ohne Anmeldung, läuft im Browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#bb0054">
+<link rel="canonical" href="https://szyq.github.io/period-calendar/de/eisprungrechner/">
+<link rel="alternate" hreflang="en" href="https://szyq.github.io/period-calendar/ovulation-calculator/">
+<link rel="alternate" hreflang="de" href="https://szyq.github.io/period-calendar/de/eisprungrechner/">
+<link rel="alternate" hreflang="es" href="https://szyq.github.io/period-calendar/es/calculadora-de-ovulacion/">
+<link rel="alternate" hreflang="fr" href="https://szyq.github.io/period-calendar/fr/calculateur-ovulation/">
+<link rel="alternate" hreflang="pl" href="https://szyq.github.io/period-calendar/pl/kalkulator-owulacji/">
+<link rel="alternate" hreflang="pt-BR" href="https://szyq.github.io/period-calendar/pt/calculadora-de-ovulacao/">
+<link rel="alternate" hreflang="x-default" href="https://szyq.github.io/period-calendar/ovulation-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fertility Calendar">
+<meta property="og:title" content="Eisprungrechner – fruchtbare Tage schätzen">
+<meta property="og:description" content="Gib deine letzte Periode und die Zykluslänge ein und schätze Eisprung und fruchtbare Tage im Kalender. Ohne Anmeldung, läuft im Browser.">
+<meta property="og:url" content="https://szyq.github.io/period-calendar/de/eisprungrechner/">
+<meta property="og:image" content="https://szyq.github.io/period-calendar/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/period-calendar/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/period-calendar/assets/icon-192.png">
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/period-calendar/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/period-calendar/de/"><img src="/period-calendar/assets/icon-192.png" width="36" height="36" alt="">Fertility Calendar</a>
+<nav class="main" aria-label="Menü"><ul><li><a href="/period-calendar/de/eisprungrechner/" aria-current="page">Eisprungrechner</a></li><li><a href="/period-calendar/de/periodenrechner/">Periodenrechner</a></li><li><a href="/period-calendar/privacy/">Datenschutz</a></li></ul></nav>
+<details class="lang"><summary aria-label="Sprache">Deutsch ▾</summary><ul><li><a href="/period-calendar/ovulation-calculator/" hreflang="en" lang="en">English</a></li><li><a href="/period-calendar/de/eisprungrechner/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/period-calendar/es/calculadora-de-ovulacion/" hreflang="es" lang="es">Español</a></li><li><a href="/period-calendar/fr/calculateur-ovulation/" hreflang="fr" lang="fr">Français</a></li><li><a href="/period-calendar/pl/kalkulator-owulacji/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/period-calendar/pt/calculadora-de-ovulacao/" hreflang="pt-BR" lang="pt-BR">Português</a></li></ul></details>
+</div></header>
+<main id="main" class="wrap">
+<h1>Eisprungrechner</h1><p class="lead">Schätze deinen Eisprung und deine fruchtbaren Tage aus dem ersten Tag deiner letzten Periode und deiner üblichen Zykluslänge.</p>
+<div id="calc-root" data-mode="ovulation">
+<form class="calc" novalidate>
+<div><label for="lmp">Erster Tag deiner letzten Periode</label><input id="lmp" name="lmp" type="date" required></div>
+<div><label for="cycle">Übliche Zykluslänge (Tage)</label><input id="cycle" name="cycle" type="number" inputmode="numeric" min="20" max="60" step="1" value="28" required aria-describedby="cycle-hint"><span class="hint" id="cycle-hint">Vom ersten Tag einer Periode bis zum Tag vor der nächsten. Die meisten Zyklen dauern 21 bis 35 Tage.</span></div>
+<details class="adv"><summary>Erweitert</summary><div class="row"><div><label for="period">Periodendauer (Tage)</label><input id="period" name="period" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required></div><div><label for="luteal">Gelbkörperphase (Tage)</label><input id="luteal" name="luteal" type="number" inputmode="numeric" min="10" max="16" step="1" value="14" required aria-describedby="luteal-hint"><span class="hint" id="luteal-hint">Tage vom Eisprung bis zur nächsten Periode. 14 ist ein üblicher Richtwert.</span></div></div></details>
+<div><button class="btn" type="submit">Berechnen</button></div>
+<div id="errors" role="alert"></div>
+</form>
+<div id="out" aria-live="polite" hidden></div>
+</div>
+<p class="notice">Das sind Schätzungen auf Grundlage deiner Angaben, keine medizinische Beratung. Nutze sie nicht zur Verhütung. Zyklen schwanken von Monat zu Monat.</p>
+<h2>So funktioniert der Rechner</h2><p>Der Eisprung findet meist etwa 14 Tage vor Beginn der nächsten Periode statt, nicht in jedem Zyklus am 14. Tag. Der Rechner zählt von deiner erwarteten nächsten Periode um die Gelbkörperphase zurück (14 Tage, sofern du sie nicht änderst).</p><p>Als fruchtbare Tage gelten geschätzt die 4 Tage vor dem Eisprung bis 2 Tage danach. Echte Zyklen verschieben sich aber: Stress, Krankheit, Reisen und Alter können den Eisprung verändern.</p><p>Bei unregelmäßigen Zyklen ist das Ergebnis nur ein grober Anhaltspunkt. Wenn du einige Zyklen in einem Periodenkalender einträgst, passt die Schätzung besser zu dir.</p>
+<div class="panel"><h2>Periodenkalender &amp; Eisprung</h2><p>Fertility Calendar ist ein Periodenkalender mit Eisprungkalender für Android. Trag deine Perioden ein und die App schätzt deine nächste Periode, den Eisprung und die fruchtbaren Tage – in einem einfachen Kalender, der kein Konto braucht.</p><a class="badge" href="https://play.google.com/store/apps/details?id=com.szyk.ovulation.menstruation.fertility.calendar&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dovulation-calculator-de"><img src="/period-calendar/assets/badges/de.png" width="646" height="250" alt="Jetzt bei Google Play"></a></div>
+<p><a href="/period-calendar/de/periodenrechner/">Periodenrechner</a></p>
+</main>
+<footer class="site"><div class="wrap">
+<p>Diese Website setzt keine Cookies, nutzt keine Analyse-Tools und sendet nichts von dem, was du eingibst: Die Rechner laufen in deinem Browser.</p>
+<ul><li><a href="/period-calendar/de/">Start</a></li><li><a href="/period-calendar/de/eisprungrechner/">Eisprungrechner</a></li><li><a href="/period-calendar/de/periodenrechner/">Periodenrechner</a></li><li><a href="/period-calendar/privacy/">Datenschutzerklärung (Englisch)</a></li></ul>
+<p>Das sind Schätzungen auf Grundlage deiner Angaben, keine medizinische Beratung. Nutze sie nicht zur Verhütung. Zyklen schwanken von Monat zu Monat.</p>
+<p>Google Play und das Google-Play-Logo sind Marken von Google LLC.</p>
+</div></footer>
+<script type="application/json" id="i18n">{"intl":"de-DE","weekStart":1,"form":{"errDate":"Gib den ersten Tag deiner letzten Periode ein, innerhalb des letzten Jahres.","errCycle":"Die Zykluslänge muss zwischen 20 und 60 Tagen liegen.","errPeriod":"Die Periodendauer muss zwischen 1 und 10 Tagen liegen.","errLuteal":"Die Gelbkörperphase muss zwischen 10 und 16 Tagen liegen.","noteLong":"Ein so kurzer oder langer Zyklus liegt außerhalb der üblichen 21 bis 35 Tage, die Schätzung ist daher grob. Sprich mit deiner Ärztin oder deinem Arzt, wenn deine Zyklen oft so sind.","prev":"Vorheriger Monat","next":"Nächster Monat"},"res":{"nextPeriod":"Nächste Periode erwartet","inDays":"in {n} Tagen","today":"heute","daysAgo":"vor {n} Tagen","ovulation":"Geschätzter Eisprung","fertile":"Geschätzte fruchtbare Tage","cycleRow":"Zyklus ab","period":"Periode","tableOvulation":"Eisprung (gesch.)","tableFertile":"Fruchtbare Tage (gesch.)","tableNext":"Nächste Periode","upcoming":"Deine nächsten Perioden","calendarH":"Kalender","legend":{"period":"Periode","fertile":"Geschätzter fruchtbarer Tag","ovulation":"Geschätzter Eisprung"},"hint":"Gib oben deine Daten ein und tippe auf Berechnen."}}</script>
+<script type="module" src="/period-calendar/js/ui.js"></script>
+</body>
+</html>

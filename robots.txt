@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://szyq.github.io/period-calendar/sitemap.xml

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Period Calculator – When Is My Next Period?</title>
+<meta name="description" content="Enter the first day of your last period and your cycle length to see when your next periods are expected, on a calendar. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#bb0054">
+<link rel="canonical" href="https://szyq.github.io/period-calendar/period-calculator/">
+<link rel="alternate" hreflang="en" href="https://szyq.github.io/period-calendar/period-calculator/">
+<link rel="alternate" hreflang="de" href="https://szyq.github.io/period-calendar/de/periodenrechner/">
+<link rel="alternate" hreflang="es" href="https://szyq.github.io/period-calendar/es/calculadora-de-regla/">
+<link rel="alternate" hreflang="fr" href="https://szyq.github.io/period-calendar/fr/calculateur-regles/">
+<link rel="alternate" hreflang="pl" href="https://szyq.github.io/period-calendar/pl/kalkulator-okresu/">
+<link rel="alternate" hreflang="pt-BR" href="https://szyq.github.io/period-calendar/pt/calculadora-de-menstruacao/">
+<link rel="alternate" hreflang="x-default" href="https://szyq.github.io/period-calendar/period-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fertility Calendar">
+<meta property="og:title" content="Period Calculator – When Is My Next Period?">
+<meta property="og:description" content="Enter the first day of your last period and your cycle length to see when your next periods are expected, on a calendar. Runs in your browser.">
+<meta property="og:url" content="https://szyq.github.io/period-calendar/period-calculator/">
+<meta property="og:image" content="https://szyq.github.io/period-calendar/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/period-calendar/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/period-calendar/assets/icon-192.png">
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/period-calendar/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/period-calendar/"><img src="/period-calendar/assets/icon-192.png" width="36" height="36" alt="">Fertility Calendar</a>
+<nav class="main" aria-label="Menu"><ul><li><a href="/period-calendar/ovulation-calculator/">Ovulation calculator</a></li><li><a href="/period-calendar/period-calculator/" aria-current="page">Period calculator</a></li><li><a href="/period-calendar/#guides">Guides</a></li><li><a href="/period-calendar/privacy/">Privacy policy</a></li></ul></nav>
+<details class="lang"><summary aria-label="Language">English ▾</summary><ul><li><a href="/period-calendar/period-calculator/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/period-calendar/de/periodenrechner/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/period-calendar/es/calculadora-de-regla/" hreflang="es" lang="es">Español</a></li><li><a href="/period-calendar/fr/calculateur-regles/" hreflang="fr" lang="fr">Français</a></li><li><a href="/period-calendar/pl/kalkulator-okresu/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/period-calendar/pt/calculadora-de-menstruacao/" hreflang="pt-BR" lang="pt-BR">Português</a></li></ul></details>
+</div></header>
+<main id="main" class="wrap">
+<h1>Period calculator: when is my next period?</h1><p class="lead">Find out when your next periods are expected from the first day of your last period and your usual cycle length.</p>
+<div id="calc-root" data-mode="period">
+<form class="calc" novalidate>
+<div><label for="lmp">First day of your last period</label><input id="lmp" name="lmp" type="date" required></div>
+<div><label for="cycle">Usual cycle length (days)</label><input id="cycle" name="cycle" type="number" inputmode="numeric" min="20" max="60" step="1" value="28" required aria-describedby="cycle-hint"><span class="hint" id="cycle-hint">Counted from the first day of one period to the day before the next. Most cycles are between 21 and 35 days.</span></div>
+<div><label for="period">Period length (days)</label><input id="period" name="period" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required></div>
+<div><button class="btn" type="submit">Calculate</button></div>
+<div id="errors" role="alert"></div>
+</form>
+<div id="out" aria-live="polite" hidden></div>
+</div>
+<p class="notice">These are estimates based on the dates you enter, not medical advice. Do not use them as contraception. Cycles vary from month to month.</p>
+<h2>How this calculator works</h2><p>Your cycle length is counted from the first day of one period to the day before the next one. Adding it to the first day of your last period gives the expected date of the next one, and adding it again gives the one after.</p><p>Real cycles vary by a few days from month to month, so the dates are an estimate. A period a few days early or late is common.</p><p>If your period is more than a week late and you could be pregnant, take a pregnancy test. If your cycles are often shorter than 21 days or longer than 35, or a period stops for three months, talk to a doctor.</p>
+<div class="panel"><h2>Period &amp; Ovulation Calendar</h2><p>Fertility Calendar is a period and ovulation calendar for Android. Log your periods and it estimates your next period, ovulation and fertile window, in a simple calendar that needs no account.</p><a class="badge" href="https://play.google.com/store/apps/details?id=com.szyk.ovulation.menstruation.fertility.calendar&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dperiod-calculator"><img src="/period-calendar/assets/badges/en.png" width="646" height="250" alt="Get it on Google Play"></a></div>
+<p><a href="/period-calendar/ovulation-calculator/">Ovulation calculator</a></p>
+</main>
+<footer class="site"><div class="wrap">
+<p>This website sets no cookies, uses no analytics and sends nothing you type anywhere: the calculators run in your browser.</p>
+<ul><li><a href="/period-calendar/">Home</a></li><li><a href="/period-calendar/ovulation-calculator/">Ovulation calculator</a></li><li><a href="/period-calendar/period-calculator/">Period calculator</a></li><li><a href="/period-calendar/privacy/">Privacy policy (English)</a></li></ul>
+<p>These are estimates based on the dates you enter, not medical advice. Do not use them as contraception. Cycles vary from month to month.</p>
+<p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+</div></footer>
+<script type="application/json" id="i18n">{"intl":"en-US","weekStart":0,"form":{"errDate":"Enter the first day of your last period, in the past year.","errCycle":"Cycle length must be between 20 and 60 days.","errPeriod":"Period length must be between 1 and 10 days.","errLuteal":"Luteal phase must be between 10 and 16 days.","noteLong":"A cycle this long or short is outside the usual 21–35 days, so this estimate is rough. Consider talking to a doctor if your cycles are often like this.","prev":"Previous month","next":"Next month"},"res":{"nextPeriod":"Next period expected","inDays":"in {n} days","today":"today","daysAgo":"{n} days ago","ovulation":"Estimated ovulation","fertile":"Estimated fertile window","cycleRow":"Cycle starting","period":"Period","tableOvulation":"Ovulation (est.)","tableFertile":"Fertile window (est.)","tableNext":"Next period","upcoming":"Your next periods","calendarH":"Calendar","legend":{"period":"Period","fertile":"Estimated fertile day","ovulation":"Estimated ovulation"},"hint":"Enter your dates above and press Calculate."}}</script>
+<script type="module" src="/period-calendar/js/ui.js"></script>
+</body>
+</html>

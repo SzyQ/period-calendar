@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la regla – ¿cuándo me viene?</title>
+<meta name="description" content="Introduce el primer día de tu última regla y la duración del ciclo para ver cuándo se esperan tus próximas reglas en un calendario.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#bb0054">
+<link rel="canonical" href="https://szyq.github.io/period-calendar/es/calculadora-de-regla/">
+<link rel="alternate" hreflang="en" href="https://szyq.github.io/period-calendar/period-calculator/">
+<link rel="alternate" hreflang="de" href="https://szyq.github.io/period-calendar/de/periodenrechner/">
+<link rel="alternate" hreflang="es" href="https://szyq.github.io/period-calendar/es/calculadora-de-regla/">
+<link rel="alternate" hreflang="fr" href="https://szyq.github.io/period-calendar/fr/calculateur-regles/">
+<link rel="alternate" hreflang="pl" href="https://szyq.github.io/period-calendar/pl/kalkulator-okresu/">
+<link rel="alternate" hreflang="pt-BR" href="https://szyq.github.io/period-calendar/pt/calculadora-de-menstruacao/">
+<link rel="alternate" hreflang="x-default" href="https://szyq.github.io/period-calendar/period-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fertility Calendar">
+<meta property="og:title" content="Calculadora de la regla – ¿cuándo me viene?">
+<meta property="og:description" content="Introduce el primer día de tu última regla y la duración del ciclo para ver cuándo se esperan tus próximas reglas en un calendario.">
+<meta property="og:url" content="https://szyq.github.io/period-calendar/es/calculadora-de-regla/">
+<meta property="og:image" content="https://szyq.github.io/period-calendar/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/period-calendar/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/period-calendar/assets/icon-192.png">
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/period-calendar/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/period-calendar/es/"><img src="/period-calendar/assets/icon-192.png" width="36" height="36" alt="">Fertility Calendar</a>
+<nav class="main" aria-label="Menú"><ul><li><a href="/period-calendar/es/calculadora-de-ovulacion/">Calculadora de ovulación</a></li><li><a href="/period-calendar/es/calculadora-de-regla/" aria-current="page">Calculadora de la regla</a></li><li><a href="/period-calendar/privacy/">Privacidad</a></li></ul></nav>
+<details class="lang"><summary aria-label="Idioma">Español ▾</summary><ul><li><a href="/period-calendar/period-calculator/" hreflang="en" lang="en">English</a></li><li><a href="/period-calendar/de/periodenrechner/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/period-calendar/es/calculadora-de-regla/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/period-calendar/fr/calculateur-regles/" hreflang="fr" lang="fr">Français</a></li><li><a href="/period-calendar/pl/kalkulator-okresu/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/period-calendar/pt/calculadora-de-menstruacao/" hreflang="pt-BR" lang="pt-BR">Português</a></li></ul></details>
+</div></header>
+<main id="main" class="wrap">
+<h1>Calculadora de la regla: ¿cuándo me viene?</h1><p class="lead">Descubre cuándo se esperan tus próximas reglas a partir del primer día de la última y la duración habitual de tu ciclo.</p>
+<div id="calc-root" data-mode="period">
+<form class="calc" novalidate>
+<div><label for="lmp">Primer día de tu última regla</label><input id="lmp" name="lmp" type="date" required></div>
+<div><label for="cycle">Duración habitual del ciclo (días)</label><input id="cycle" name="cycle" type="number" inputmode="numeric" min="20" max="60" step="1" value="28" required aria-describedby="cycle-hint"><span class="hint" id="cycle-hint">Se cuenta desde el primer día de una regla hasta el día anterior a la siguiente. La mayoría de ciclos duran entre 21 y 35 días.</span></div>
+<div><label for="period">Duración de la regla (días)</label><input id="period" name="period" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required></div>
+<div><button class="btn" type="submit">Calcular</button></div>
+<div id="errors" role="alert"></div>
+</form>
+<div id="out" aria-live="polite" hidden></div>
+</div>
+<p class="notice">Son estimaciones basadas en las fechas que introduces, no consejo médico. No las uses como anticonceptivo. Los ciclos varían de un mes a otro.</p>
+<h2>Cómo funciona esta calculadora</h2><p>La duración del ciclo se cuenta desde el primer día de una regla hasta el día anterior a la siguiente. Sumada al primer día de tu última regla da la fecha esperada de la próxima, y sumada otra vez, la de la siguiente.</p><p>Los ciclos reales varían unos días de un mes a otro, así que las fechas son una estimación. Una regla que llega unos días antes o después es habitual.</p><p>Si la regla se retrasa más de una semana y podrías estar embarazada, hazte una prueba de embarazo. Si tus ciclos suelen durar menos de 21 o más de 35 días, o la regla desaparece tres meses, habla con tu médico.</p>
+<div class="panel"><h2>Calendario de la regla y ovulación</h2><p>Fertility Calendar es un calendario menstrual y de ovulación para Android. Registra tus reglas y la app estima la próxima, la ovulación y los días fértiles, en un calendario sencillo que no necesita cuenta.</p><a class="badge" href="https://play.google.com/store/apps/details?id=com.szyk.ovulation.menstruation.fertility.calendar&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dperiod-calculator-es"><img src="/period-calendar/assets/badges/es.png" width="646" height="250" alt="Disponible en Google Play"></a></div>
+<p><a href="/period-calendar/es/calculadora-de-ovulacion/">Calculadora de ovulación</a></p>
+</main>
+<footer class="site"><div class="wrap">
+<p>Esta web no usa cookies ni analítica y no envía nada de lo que escribes: las calculadoras funcionan en tu navegador.</p>
+<ul><li><a href="/period-calendar/es/">Inicio</a></li><li><a href="/period-calendar/es/calculadora-de-ovulacion/">Calculadora de ovulación</a></li><li><a href="/period-calendar/es/calculadora-de-regla/">Calculadora de la regla</a></li><li><a href="/period-calendar/privacy/">Política de privacidad (en inglés)</a></li></ul>
+<p>Son estimaciones basadas en las fechas que introduces, no consejo médico. No las uses como anticonceptivo. Los ciclos varían de un mes a otro.</p>
+<p>Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
+</div></footer>
+<script type="application/json" id="i18n">{"intl":"es-ES","weekStart":1,"form":{"errDate":"Introduce el primer día de tu última regla, dentro del último año.","errCycle":"La duración del ciclo debe estar entre 20 y 60 días.","errPeriod":"La duración de la regla debe estar entre 1 y 10 días.","errLuteal":"La fase lútea debe estar entre 10 y 16 días.","noteLong":"Un ciclo tan corto o tan largo queda fuera de los 21–35 días habituales, así que la estimación es aproximada. Habla con tu médico si tus ciclos suelen ser así.","prev":"Mes anterior","next":"Mes siguiente"},"res":{"nextPeriod":"Próxima regla prevista","inDays":"en {n} días","today":"hoy","daysAgo":"hace {n} días","ovulation":"Ovulación estimada","fertile":"Días fértiles estimados","cycleRow":"Ciclo desde","period":"Regla","tableOvulation":"Ovulación (est.)","tableFertile":"Días fértiles (est.)","tableNext":"Próxima regla","upcoming":"Tus próximas reglas","calendarH":"Calendario","legend":{"period":"Regla","fertile":"Día fértil estimado","ovulation":"Ovulación estimada"},"hint":"Introduce tus fechas arriba y pulsa Calcular."}}</script>
+<script type="module" src="/period-calendar/js/ui.js"></script>
+</body>
+</html>

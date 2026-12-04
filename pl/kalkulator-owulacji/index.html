@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator owulacji – oszacuj dni płodne</title>
+<meta name="description" content="Wpisz datę ostatniego okresu i długość cyklu, aby oszacować dzień owulacji i dni płodne w kalendarzu. Bez rejestracji, działa w przeglądarce.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#bb0054">
+<link rel="canonical" href="https://szyq.github.io/period-calendar/pl/kalkulator-owulacji/">
+<link rel="alternate" hreflang="en" href="https://szyq.github.io/period-calendar/ovulation-calculator/">
+<link rel="alternate" hreflang="de" href="https://szyq.github.io/period-calendar/de/eisprungrechner/">
+<link rel="alternate" hreflang="es" href="https://szyq.github.io/period-calendar/es/calculadora-de-ovulacion/">
+<link rel="alternate" hreflang="fr" href="https://szyq.github.io/period-calendar/fr/calculateur-ovulation/">
+<link rel="alternate" hreflang="pl" href="https://szyq.github.io/period-calendar/pl/kalkulator-owulacji/">
+<link rel="alternate" hreflang="pt-BR" href="https://szyq.github.io/period-calendar/pt/calculadora-de-ovulacao/">
+<link rel="alternate" hreflang="x-default" href="https://szyq.github.io/period-calendar/ovulation-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fertility Calendar">
+<meta property="og:title" content="Kalkulator owulacji – oszacuj dni płodne">
+<meta property="og:description" content="Wpisz datę ostatniego okresu i długość cyklu, aby oszacować dzień owulacji i dni płodne w kalendarzu. Bez rejestracji, działa w przeglądarce.">
+<meta property="og:url" content="https://szyq.github.io/period-calendar/pl/kalkulator-owulacji/">
+<meta property="og:image" content="https://szyq.github.io/period-calendar/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/period-calendar/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/period-calendar/assets/icon-192.png">
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/period-calendar/assets/fonts/figtree_800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/period-calendar/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/period-calendar/pl/"><img src="/period-calendar/assets/icon-192.png" width="36" height="36" alt="">Fertility Calendar</a>
+<nav class="main" aria-label="Menu"><ul><li><a href="/period-calendar/pl/kalkulator-owulacji/" aria-current="page">Kalkulator owulacji</a></li><li><a href="/period-calendar/pl/kalkulator-okresu/">Kalkulator okresu</a></li><li><a href="/period-calendar/privacy/">Prywatność</a></li></ul></nav>
+<details class="lang"><summary aria-label="Język">Polski ▾</summary><ul><li><a href="/period-calendar/ovulation-calculator/" hreflang="en" lang="en">English</a></li><li><a href="/period-calendar/de/eisprungrechner/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/period-calendar/es/calculadora-de-ovulacion/" hreflang="es" lang="es">Español</a></li><li><a href="/period-calendar/fr/calculateur-ovulation/" hreflang="fr" lang="fr">Français</a></li><li><a href="/period-calendar/pl/kalkulator-owulacji/" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/period-calendar/pt/calculadora-de-ovulacao/" hreflang="pt-BR" lang="pt-BR">Português</a></li></ul></details>
+</div></header>
+<main id="main" class="wrap">
+<h1>Kalkulator owulacji</h1><p class="lead">Oszacuj dzień owulacji i dni płodne na podstawie pierwszego dnia ostatniego okresu i zwykłej długości cyklu.</p>
+<div id="calc-root" data-mode="ovulation">
+<form class="calc" novalidate>
+<div><label for="lmp">Pierwszy dzień ostatniego okresu</label><input id="lmp" name="lmp" type="date" required></div>
+<div><label for="cycle">Zwykła długość cyklu (dni)</label><input id="cycle" name="cycle" type="number" inputmode="numeric" min="20" max="60" step="1" value="28" required aria-describedby="cycle-hint"><span class="hint" id="cycle-hint">Liczona od pierwszego dnia jednego okresu do dnia przed kolejnym. Większość cykli trwa od 21 do 35 dni.</span></div>
+<details class="adv"><summary>Zaawansowane</summary><div class="row"><div><label for="period">Długość okresu (dni)</label><input id="period" name="period" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required></div><div><label for="luteal">Faza lutealna (dni)</label><input id="luteal" name="luteal" type="number" inputmode="numeric" min="10" max="16" step="1" value="14" required aria-describedby="luteal-hint"><span class="hint" id="luteal-hint">Liczba dni od owulacji do kolejnego okresu. 14 to częsta wartość.</span></div></div></details>
+<div><button class="btn" type="submit">Oblicz</button></div>
+<div id="errors" role="alert"></div>
+</form>
+<div id="out" aria-live="polite" hidden></div>
+</div>
+<p class="notice">To szacunki oparte na wpisanych przez Ciebie datach, a nie porada medyczna. Nie używaj ich jako antykoncepcji. Cykle zmieniają się z miesiąca na miesiąc.</p>
+<h2>Jak działa ten kalkulator</h2><p>Owulacja zwykle zdarza się około 14 dni przed początkiem kolejnego okresu, a nie w 14. dniu każdego cyklu. Kalkulator odlicza wstecz od spodziewanego kolejnego okresu o długość fazy lutealnej (14 dni, o ile jej nie zmienisz).</p><p>Dni płodne szacuje się od 4 dni przed owulacją do 2 dni po niej. Prawdziwe cykle się przesuwają: stres, choroba, podróże i wiek mogą zmienić termin owulacji.</p><p>Przy nieregularnych cyklach potraktuj wynik jako przybliżoną wskazówkę. Zapisywanie kilku cykli w kalendarzu okresu daje szacunek lepiej dopasowany do Ciebie.</p>
+<div class="panel"><h2>Kalendarz okresu i owulacji</h2><p>Fertility Calendar to kalendarz okresu i owulacji na Androida. Zapisuj miesiączki, a aplikacja oszacuje kolejny okres, owulację i dni płodne – w prostym kalendarzu, który nie wymaga konta.</p><a class="badge" href="https://play.google.com/store/apps/details?id=com.szyk.ovulation.menstruation.fertility.calendar&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dovulation-calculator-pl"><img src="/period-calendar/assets/badges/pl.png" width="646" height="250" alt="Pobierz z Google Play"></a></div>
+<p><a href="/period-calendar/pl/kalkulator-okresu/">Kalkulator okresu</a></p>
+</main>
+<footer class="site"><div class="wrap">
+<p>Ta strona nie używa plików cookie ani narzędzi analitycznych i nie wysyła niczego, co wpiszesz: kalkulatory działają w Twojej przeglądarce.</p>
+<ul><li><a href="/period-calendar/pl/">Start</a></li><li><a href="/period-calendar/pl/kalkulator-owulacji/">Kalkulator owulacji</a></li><li><a href="/period-calendar/pl/kalkulator-okresu/">Kalkulator okresu</a></li><li><a href="/period-calendar/privacy/">Polityka prywatności (po angielsku)</a></li></ul>
+<p>To szacunki oparte na wpisanych przez Ciebie datach, a nie porada medyczna. Nie używaj ich jako antykoncepcji. Cykle zmieniają się z miesiąca na miesiąc.</p>
+<p>Google Play i logo Google Play są znakami towarowymi Google LLC.</p>
+</div></footer>
+<script type="application/json" id="i18n">{"intl":"pl-PL","weekStart":1,"form":{"errDate":"Wpisz pierwszy dzień ostatniego okresu z ostatniego roku.","errCycle":"Długość cyklu musi wynosić od 20 do 60 dni.","errPeriod":"Długość okresu musi wynosić od 1 do 10 dni.","errLuteal":"Faza lutealna musi wynosić od 10 do 16 dni.","noteLong":"Tak krótki lub tak długi cykl wykracza poza zwykłe 21–35 dni, więc szacunek jest przybliżony. Porozmawiaj z lekarzem, jeśli Twoje cykle często takie są.","prev":"Poprzedni miesiąc","next":"Następny miesiąc"},"res":{"nextPeriod":"Kolejny okres spodziewany","inDays":"za {n} dni","today":"dziś","daysAgo":"{n} dni temu","ovulation":"Szacowana owulacja","fertile":"Szacowane dni płodne","cycleRow":"Cykl od","period":"Okres","tableOvulation":"Owulacja (szac.)","tableFertile":"Dni płodne (szac.)","tableNext":"Kolejny okres","upcoming":"Twoje kolejne okresy","calendarH":"Kalendarz","legend":{"period":"Okres","fertile":"Szacowany dzień płodny","ovulation":"Szacowana owulacja"},"hint":"Wpisz daty powyżej i naciśnij Oblicz."}}</script>
+<script type="module" src="/period-calendar/js/ui.js"></script>
+</body>
+</html>
